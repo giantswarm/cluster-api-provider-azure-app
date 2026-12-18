@@ -46,6 +46,7 @@ on top of the upstream CAPZ defaults in --crd-pattern.
 - eventhub.azure.com/Namespace
 - eventhub.azure.com/NamespacesEventhub
 - eventhub.azure.com/NamespacesAuthorizationRule
+- eventhub.azure.com/NamespacesEventhubsAuthorizationRule
 - eventhub.azure.com/NamespacesEventhubsConsumerGroup
 - insights.azure.com/DiagnosticSetting
 {{- end }}
