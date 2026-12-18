@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Install the `eventhub.azure.com/NamespacesEventhubsAuthorizationRule` ASO CRD, so cluster-aks can give the audit log collector a Listen-only key scoped to the audit Event Hub instead of a namespace-level key with Manage and Send.
+
 ## [5.0.0] - 2026-11-28
 
 ### Changed
