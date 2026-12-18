@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Grant the CAPZ controller rights on the `eventhub.azure.com` and `insights.azure.com` Azure Service Operator kinds that AKS audit logging uses, which upstream does not grant. Without them, a cluster with audit logging enabled fails with forbidden errors.
+
 ## [5.0.0] - 2026-11-28
 
 ### Changed

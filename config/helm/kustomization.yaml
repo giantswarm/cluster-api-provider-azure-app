@@ -6,6 +6,8 @@ resources:
 - bases/infrastructure-components.yaml
 # Metric Scrape Authentication
 - bases/scrape-auth.yaml
+# Additional CAPZ RBAC, aggregated into `capz-manager-role`
+- bases/rbac/capz-audit-logging-manager-role.yaml
 # Secrets
 - bases/secrets/cluster-api-provider-azure-ssh-sso-pub-key.yaml
 # Service Monitors
