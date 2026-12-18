@@ -1,0 +1,68 @@
+# Rights for the CAPZ controller on the Azure Service Operator kinds that
+# cluster-aks puts into `AzureASOManagedCluster.spec.resources` for AKS audit
+# logging (an Event Hub and a diagnostic setting). Upstream does not grant them,
+# so without this role CAPZ cannot apply or watch these resources.
+#
+# The label makes the role aggregate into `capz-manager-role`.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: capz-audit-logging-manager-role
+  labels:
+    cluster.x-k8s.io/aggregate-to-capz-manager: "true"
+    cluster.x-k8s.io/provider: infrastructure-azure
+rules:
+- apiGroups:
+  - eventhub.azure.com
+  resources:
+  - namespaces
+  - namespacesauthorizationrules
+  - namespaceseventhubs
+  - namespaceseventhubsauthorizationrules
+  - namespaceseventhubsconsumergroups
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - eventhub.azure.com
+  resources:
+  - namespaces/finalizers
+  - namespaces/status
+  - namespacesauthorizationrules/finalizers
+  - namespacesauthorizationrules/status
+  - namespaceseventhubs/finalizers
+  - namespaceseventhubs/status
+  - namespaceseventhubsauthorizationrules/finalizers
+  - namespaceseventhubsauthorizationrules/status
+  - namespaceseventhubsconsumergroups/finalizers
+  - namespaceseventhubsconsumergroups/status
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - insights.azure.com
+  resources:
+  - diagnosticsettings
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - insights.azure.com
+  resources:
+  - diagnosticsettings/finalizers
+  - diagnosticsettings/status
+  verbs:
+  - get
+  - list
+  - watch
