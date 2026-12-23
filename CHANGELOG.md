@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-23
+
 ### Added
 
 - Install the `eventhub.azure.com/NamespacesEventhubsAuthorizationRule` ASO CRD, so cluster-aks can give the audit log collector a Listen-only key scoped to the audit Event Hub instead of a namespace-level key with Manage and Send.
@@ -656,7 +658,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Fixed label selector for webhook and manager services.
 
-[Unreleased]: https://github.com/giantswarm/cluster-api-provider-azure-app/compare/v5.0.0...HEAD
+[Unreleased]: https://github.com/giantswarm/cluster-api-provider-azure-app/compare/v5.1.0...HEAD
+[5.1.0]: https://github.com/giantswarm/cluster-api-provider-azure-app/compare/v5.0.0...v5.1.0
 [5.0.0]: https://github.com/giantswarm/cluster-api-provider-azure-app/compare/v4.8.0...v5.0.0
 [4.8.0]: https://github.com/giantswarm/cluster-api-provider-azure-app/compare/v4.7.2...v4.8.0
 [4.7.2]: https://github.com/giantswarm/cluster-api-provider-azure-app/compare/v4.7.1...v4.7.2
